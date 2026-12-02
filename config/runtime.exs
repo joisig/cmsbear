@@ -80,8 +80,21 @@ if config_env() == :prod do
       environment variable CMSBEAR_OWNER_EMAIL is missing.
       """
 
+  # Optional. Folders of static files, each served at a URL path, e.g.
+  # CMSBEAR_STATIC_DIRS="havamal=/home/joi/havamal/web,other=/srv/other"
+  cmsbear_static_dirs =
+    (System.get_env("CMSBEAR_STATIC_DIRS") || "")
+    |> String.split(",", trim: true)
+    |> Map.new(fn entry ->
+      case String.split(entry, "=", parts: 2) |> Enum.map(&String.trim/1) do
+        [prefix, dir] when prefix != "" and dir != "" -> {prefix, dir}
+        _ -> raise "CMSBEAR_STATIC_DIRS: expected prefix=/path/to/dir, got #{inspect(entry)}"
+      end
+    end)
+
   config :cmsbear,
     api_key: cmsbear_api_key,
+    static_dirs: cmsbear_static_dirs,
     file_root: cmsbear_file_root,
     owner_email: cmsbear_owner_email,
     openid_connect_providers: [

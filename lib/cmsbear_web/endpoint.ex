@@ -22,6 +22,9 @@ defmodule CmsbearWeb.Endpoint do
     gzip: false,
     only: ~w(assets fonts images favicon.ico robots.txt bimg bfile)
 
+  # Folders of static files at configured paths, see :static_dirs config.
+  plug CmsbearWeb.StaticDirsPlug
+
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
   if code_reloading? do

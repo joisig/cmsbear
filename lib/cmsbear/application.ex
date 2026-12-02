@@ -7,6 +7,8 @@ defmodule Cmsbear.Application do
 
   @impl true
   def start(_type, _args) do
+    CmsbearWeb.StaticDirsPlug.validate_config!()
+
     children = [
       # Start the Ecto repository
       Cmsbear.Repo,

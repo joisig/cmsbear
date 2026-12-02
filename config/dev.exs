@@ -16,7 +16,9 @@ config :cmsbear,
   # This also disables uploads (will cause a crash) so we don't overwrite original files.
   use_local_bimg_and_bfile: true,
   # This is the normal config for uploads
-  file_root: "/Users/joi/projects/cmsbearfileroot"
+  file_root: "/Users/joi/projects/cmsbearfileroot",
+  # Folders of static files, each served at a URL path. See CmsbearWeb.StaticDirsPlug.
+  static_dirs: %{"havamal" => "~/p/havamal/web"}
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
